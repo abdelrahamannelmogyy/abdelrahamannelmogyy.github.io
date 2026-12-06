@@ -2586,3 +2586,12 @@ html:not(.js) .eco .pt { display: none; }
   .js:not(.calm-motion) .eco .ignite { animation: fx-shock 1.3s cubic-bezier(0.15, 0.7, 0.3, 1) 0.1s both; }
   .js:not(.calm-motion) .eco .pth.rev { stroke-dashoffset: -330; }
 }
+
+/* Case study 04: Yalla Hire (screenshot and links to the live demo) */
+.cs-shot { margin: 1.3rem 0 0.2rem; border: 1px solid var(--navy-border); border-radius: 12px; overflow: hidden; background: var(--navy-800); }
+.cs-shot a { display: block; }
+.cs-shot img { display: block; width: 100%; height: auto; transition: transform var(--dur-slow) var(--ease-out); }
+.cs-shot a:hover img { transform: scale(1.015); }
+.cs-shot a:focus-visible { outline: 2px solid var(--blue-bright); outline-offset: 3px; }
+.cs-cta { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+@media (prefers-reduced-motion: reduce) { .cs-shot img { transition: none; } .cs-shot a:hover img { transform: none; } }
