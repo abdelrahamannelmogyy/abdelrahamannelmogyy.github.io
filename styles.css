@@ -2604,3 +2604,35 @@ html:not(.js) .eco .pt { display: none; }
 .cs-gallery .cs-shot { margin: 0; }
 @media (max-width: 720px) { .cs-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media print { .cs-shot-hero { box-shadow: none; } }
+
+/* ====================================================================
+   LIVE PRODUCTS: each card wears its own product's colours
+   ==================================================================== */
+.prods { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+.prod { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius-xl); background: var(--pb); color: var(--pt); }
+.prod h3 { font-family: var(--font-display); font-size: var(--fs-4xl); font-weight: 500; line-height: 1.1; color: var(--pt); }
+.prod p { margin-top: 0.8rem; font-size: var(--fs-base); line-height: 1.65; color: var(--pm); }
+.prod .prod-what { font-size: var(--fs-lg); line-height: 1.5; color: var(--pt); }
+.prod-text { display: flex; flex-direction: column; flex: 1; padding: 1.6rem 1.9rem 1.9rem; }
+.prod .prod-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1rem; margin-top: auto; padding-top: 1.4rem; }
+.prod .btn-primary { background: var(--pa); color: var(--pb); font-weight: 600; }
+.prod .btn-secondary { color: var(--pt); border-color: color-mix(in srgb, var(--pa) 55%, transparent); }
+.prod .text-link { color: var(--pa); border-color: color-mix(in srgb, var(--pa) 45%, transparent); }
+.prod-art { display: block; width: 100%; height: 300px; object-fit: cover; }
+.prod-tarhibo { --pb: #071c21; --pt: #f6f1e4; --pm: #b4c8c8; --pa: #eab54c; grid-column: 1 / -1; min-height: 440px; justify-content: center; }
+.prod-tarhibo .prod-art { position: absolute; inset: 0 0 0 auto; width: 68%; height: 100%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 38%); mask-image: linear-gradient(90deg, transparent, #000 38%); }
+.prod-tarhibo .prod-text { position: relative; flex: none; width: min(50%, 520px); padding: 2.4rem; }
+.prod-tarhibo h3 { font-size: var(--fs-5xl); }
+.prod-clinora { --pb: #122b42; --pt: #ffffff; --pm: #b9cad8; --pa: #4fd1c0; }
+.prod-clinora .prod-art { object-fit: contain; -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent); mask-image: radial-gradient(closest-side, #000 78%, transparent); }
+.prod-yalla { --pb: #0c1f17; --pt: #f3faf5; --pm: #b3c9bd; --pa: #43c483; }
+.prod-yalla .prod-art { object-position: left top; }
+@media (max-width: 820px) {
+  .prods { grid-template-columns: 1fr; }
+  .prod-art { height: 220px; }
+  .prod-tarhibo { min-height: 0; }
+  .prod-tarhibo .prod-art { position: static; width: 100%; height: 280px; object-position: 78% 50%; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+  .prod-tarhibo .prod-text { width: auto; padding: 0.6rem 1.5rem 1.8rem; }
+  .prod-text { padding: 1.3rem 1.5rem 1.7rem; }
+}
+@media print { .prod { --pb: #fff; --pt: #111; --pm: #444; --pa: #1f5f8f; border: 1px solid #d5dbe5; } .prod-art { display: none; } }

@@ -863,7 +863,7 @@
   /* the spine: page progress as a line, with a marker for each section */
   var spine = $('.spine');
   if (spine && window.matchMedia('(min-width: 1200px)').matches) {
-    var stops = [['home', 'Intro'], ['story', 'One call'], ['projects', 'Work'], ['method', 'Method'], ['skills', 'Skills'], ['experience', 'Experience'], ['about', 'About'], ['more-work', 'More work'], ['certifications', 'Credentials'], ['services', 'Services'], ['contact', 'Contact']]
+    var stops = [['home', 'Intro'], ['products', 'Products'], ['story', 'One call'], ['projects', 'Work'], ['method', 'Method'], ['skills', 'Skills'], ['experience', 'Experience'], ['about', 'About'], ['more-work', 'More work'], ['certifications', 'Credentials'], ['services', 'Services'], ['contact', 'Contact']]
       .map(function (s) { return { el: document.getElementById(s[0]), label: s[1] }; }).filter(function (s) { return s.el; });
     spine.innerHTML = '<span class="sp-line"></span><span class="sp-fill"></span>' + stops.map(function (s) { return '<b class="sp-mark"><em>' + s.label + '</em></b>'; }).join('') + '<i class="sp-dot"></i>';
     var marks = $$('.sp-mark', spine);
