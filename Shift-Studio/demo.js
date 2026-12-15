@@ -4,6 +4,11 @@ const paper = document.getElementById("paper"), say = document.getElementById("s
 const rail = [...document.querySelectorAll("#rail li")];
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let step = -1, changes = 0, warm = false, run = 0;
+// While the studio works, the line of light redraws itself into the next thing.
+const canvas = document.createElement("canvas");
+canvas.className = "work-line";
+canvas.setAttribute("aria-hidden", "true");
+let light;
 
 function el(tag, props = {}, ...kids) {
   const { cls, ...rest } = props;
@@ -120,10 +125,18 @@ async function next() {
   mark();
   if (step === t.steps.length) { finish(); return; }
   const list = el("ol", { cls: "work" }, ...t.steps[step].work.map((x) => el("li", { textContent: x })));
-  paper.replaceChildren(list);
+  paper.replaceChildren(...(still ? [] : [canvas]), list);
+  if (!still && window.Thread) {
+    light ||= new Thread(canvas, { theme: "light", rtl: document.documentElement.dir === "rtl" });
+    light.size();
+    light.at = step;
+    light.want = step;
+    setTimeout(() => { light.want = step + 1; }, 250);
+  }
   say.textContent = "…";
   face.dataset.mood = "think";
-  for (const li of list.children) { await wait(still ? 50 : 150); li.className = "on"; await wait(still ? 150 : 750); }
+  for (const li of list.children) { await wait(still ? 50 : 150); li.className = "on"; await wait(still ? 150 : 1700 / list.children.length); }
+  await wait(still ? 0 : 500);
   draft();
 }
 function finish() {
