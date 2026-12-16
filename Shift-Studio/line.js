@@ -74,6 +74,19 @@
     return [tangle, ask, facts, script, frames, voice, play, face];
   }
 
+  /** Four ways to tell one idea: a lock, a magnifying glass, a heart that is a keyhole, a stopwatch. */
+  function angles(rtl) {
+    const keyhole = (y, r) => [...circle(0, y, r, Math.PI * 0.68, TAU * 0.89), [r * 0.95, y + r * 3.1, 0], [-r * 0.95, y + r * 3.1, 0], [r * Math.cos(Math.PI * 0.68), y + r * Math.sin(Math.PI * 0.68), 0]];
+    const lock = shape([[[-0.34, -0.1, 0], ...circle(0, -0.42, 0.34, Math.PI, Math.PI), [0.34, -0.1, 0]], box(-0.56, -0.1, 1.12, 0.86, 0.14), keyhole(0.2, 0.11)], { loose: 8 });
+    const m = rtl ? -1 : 1;
+    const glass = shape([circle(-0.18 * m, -0.18, 0.6), ...[0.16, 0.29, 0.42].map((r, i) => circle(-0.18 * m, -0.18, r, Math.PI * (0.85 + i * 0.12), Math.PI * 1.35)), [[0.25 * m, 0.25, 0], [0.86 * m, 0.86, 0]]], { loose: 8 });
+    const heart = shape([many(90, (t) => { const a = t * TAU; return [0.052 * 16 * Math.sin(a) ** 3, -0.052 * (13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)), 0]; }), keyhole(-0.04, 0.12)], { loose: 9 });
+    const ticks = Array.from({ length: 12 }, (_, i) => { const a = (i / 12) * TAU; return [0.54, 0.62].map((r) => [r * Math.cos(a), 0.12 + r * Math.sin(a), 0]); });
+    const watch = shape([circle(0, 0.12, 0.74, -Math.PI / 2), [[0, -0.62, 0], [0, -0.82, 0]], [[-0.16, -0.84, 0], [0.16, -0.84, 0]], [[0.56, -0.46, 0], [0.68, -0.58, 0]], ...ticks, [[0, 0.12, 0], [0.26, -0.3, 0]]], { loose: 6 });
+    lock.knot = nearest(lock, 0, 0.09); heart.knot = nearest(heart, 0, -0.16);
+    return [lock, glass, heart, watch];
+  }
+
   const COLOURS = {
     dark: { line: ["#2dd4bf", "#7dd3fc", "#fb7185"], mix: "lighter", glow: [0.5, 1], body: 0.5, knot: "251,191,36", spark: "236,254,255", stray: "251,113,133" },
     light: { line: ["#0d9488", "#0284c7", "#e11d48"], mix: "source-over", glow: [0.22, 0.4], body: 0.55, knot: "217,119,6", spark: "13,148,136", stray: "225,29,72" },
@@ -109,6 +122,11 @@
     }
     /** A bright spark runs along the line: something was approved. */
     approve() { this.sparks.push({ p: 0, v: 0.012, once: true }); this.burst = true; }
+    /** Redraw the line straight into any drawing. */
+    become(next) {
+      const now = this.set[Math.round(clamp(this.at, 0, this.set.length - 1))];
+      this.set = [now, next]; this.at = 0; this.want = 1;
+    }
     wake() { if (!this.going) { this.going = true; this.last = performance.now(); requestAnimationFrame((t) => this.tick(t)); } }
     tick(now) {
       if (!this.seen || document.hidden) { this.going = false; if (document.hidden) document.addEventListener("visibilitychange", () => this.wake(), { once: true }); return; }
@@ -230,5 +248,6 @@
       this.c.fillStyle = g; this.c.beginPath(); this.c.arc(x, y, r, 0, TAU); this.c.fill();
     }
   }
+  Thread.angles = angles;
   window.Thread = Thread;
 })();
